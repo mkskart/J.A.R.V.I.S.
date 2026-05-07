@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\karth\\\\jarvis\")",
+      "Bash(python -m py_compile main.py stt.py llm.py rag.py router.py tools/__init__.py tools/music.py tools/calendar_tool.py tools/smart_home.py client/__init__.py client/client_macos.py)",
+      "PowerShell(python -m py_compile main.py stt.py llm.py rag.py router.py tools/__init__.py tools/music.py tools/calendar_tool.py tools/smart_home.py client/__init__.py client/client_macos.py)",
+      "PowerShell(if \\($?\\) { \"ALL OK\" })"
+    ]
+  }
+}
