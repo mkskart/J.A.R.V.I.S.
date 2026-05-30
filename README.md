@@ -20,39 +20,39 @@ No cloud brain. No data leaving your PC. Your own Iron Man assistant — powered
 
 ---
 
-## ✨ Overview
+## Overview
 
 JARVIS listens for a wake word, understands you with offline speech recognition, thinks with a locally-hosted LLM, remembers past conversations, and acts — reading your email, checking your calendar, browsing the web, running system tasks, and pinging your phone. Everything runs on your hardware; the only things that touch the internet are the services *you* explicitly connect (Gmail, Calendar, Telegram).
 
 ```
-🎙️  "Jarvis..."        →  wake word detected (Porcupine)
-🗣️  "...what's on my calendar today?"
-🧠  thinking            →  local LLM via Ollama
-🔊  "You have three meetings, Sir. The first is at 10."
+"Jarvis..."        ->  wake word detected (Porcupine)
+"...what's on my calendar today?"
+thinking           ->  local LLM via Ollama
+"You have three meetings, Sir. The first is at 10."
 ```
 
 ---
 
-## 🚀 Features
+## Features
 
-| | Capability | Powered by |
-|---|---|---|
-| 🎙️ | **Wake-word activation** — hands-free, always listening | Picovoice Porcupine |
-| 🗣️ | **Offline speech-to-text** | OpenAI Whisper |
-| 🔊 | **Natural text-to-speech** | Windows SAPI (pyttsx3) |
-| 🧠 | **Local LLM brain** — no API keys, no cloud | Ollama (`deepseek-r1:8b`) |
-| 💾 | **Persistent memory** — remembers you across sessions | Mem0 + ChromaDB |
-| 📧 | **Email** — read & send | Gmail API |
-| 📅 | **Calendar** — view & create events | Google Calendar API |
-| 🌐 | **Web browsing & automation** | browser-use + Playwright |
-| 💻 | **System tasks & code execution** | Open Interpreter |
-| 📱 | **Mobile alerts** | Telegram bot |
-| 📊 | **Live web dashboard** | FastAPI + WebSockets |
-| ⏰ | **Scheduled routines** — e.g. daily morning briefing | APScheduler |
+| Capability | Powered by |
+|---|---|
+| **Wake-word activation** — hands-free, always listening | Picovoice Porcupine |
+| **Offline speech-to-text** | OpenAI Whisper |
+| **Natural text-to-speech** | Windows SAPI (pyttsx3) |
+| **Local LLM brain** — no API keys, no cloud | Ollama (`deepseek-r1:8b`) |
+| **Persistent memory** — remembers you across sessions | Mem0 + ChromaDB |
+| **Email** — read & send | Gmail API |
+| **Calendar** — view & create events | Google Calendar API |
+| **Web browsing & automation** | browser-use + Playwright |
+| **System tasks & code execution** | Open Interpreter |
+| **Mobile alerts** | Telegram bot |
+| **Live web dashboard** | FastAPI + WebSockets |
+| **Scheduled routines** — e.g. daily morning briefing | APScheduler |
 
 ---
 
-## 🧩 Architecture
+## Architecture
 
 ```
 J.A.R.V.I.S./
@@ -81,7 +81,7 @@ J.A.R.V.I.S./
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -131,17 +131,17 @@ Then just say **"Jarvis"** and start talking. The dashboard opens at **http://lo
 
 ---
 
-## 🔒 Privacy
+## Privacy
 
 JARVIS is **local-first by design.** The LLM, speech recognition, text-to-speech, and memory all run on your machine. The only outbound connections are to services you explicitly opt into (Google, Telegram) using your own credentials. Your `.env`, OAuth tokens, conversation memory, and logs live in `data/` and are **never** committed to this repository.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Issues and pull requests are welcome. This is a personal project, so responses may be slow — but ideas are always appreciated.
 
-## 📄 License
+## License
 
 Released under the **MIT License** — see [`LICENSE`](LICENSE).
 
@@ -151,6 +151,6 @@ Released under the **MIT License** — see [`LICENSE`](LICENSE).
 
 *"Sometimes you gotta run before you can walk."*
 
-Built with 🤍 for the love of Iron Man.
+Built for the love of Iron Man.
 
 </div>
