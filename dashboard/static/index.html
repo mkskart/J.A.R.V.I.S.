@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">⚡</span>
+      <span class="brand-name">JARVIS</span>
+    </div>
+    <div class="status-pills">
+      <div class="pill" id="pill-ollama"><span class="dot dot-red"></span>Ollama</div>
+      <div class="pill" id="pill-voice"><span class="dot dot-grey"></span>Voice: idle</div>
+      <div class="pill" id="pill-memory">Memories: —</div>
+      <div class="pill" id="pill-uptime">Uptime: —</div>
+      <div class="pill" id="pill-clock">--:--:--</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <button class="nav-btn active" data-panel="chat">💬 Chat</button>
+      <button class="nav-btn" data-panel="memory">🧠 Memory</button>
+      <button class="nav-btn" data-panel="tasks">⏱️ Tasks</button>
+      <button class="nav-btn" data-panel="logs">📜 Logs</button>
+      <button class="nav-btn" data-panel="settings">⚙️ Settings</button>
+    </nav>
+
+    <main class="content">
+      <!-- CHAT PANEL ------------------------------------------------>
+      <section class="panel active" id="panel-chat">
+        <div class="chat-history" id="chat-history"></div>
+        <div class="voice-indicator hidden" id="voice-indicator">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span>
+          <span id="voice-label">listening</span>
+        </div>
+        <form class="chat-input" id="chat-form">
+          <button type="button" class="mic-btn" id="mic-btn" title="Speak to Jarvis">🎙️</button>
+          <input
+            type="text"
+            id="chat-text"
+            placeholder="Type a command, sir..."
+            autocomplete="off"
+          />
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+      </section>
+
+      <!-- MEMORY PANEL ---------------------------------------------->
+      <section class="panel" id="panel-memory">
+        <div class="panel-header">
+          <h2>Memory <span class="muted" id="memory-count">0</span></h2>
+          <input type="text" id="memory-search" placeholder="Search memories..." />
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+      </section>
+
+      <!-- TASKS PANEL ----------------------------------------------->
+      <section class="panel" id="panel-tasks">
+        <div class="panel-header">
+          <h2>Scheduled Tasks</h2>
+        </div>
+        <table class="tasks-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Schedule</th>
+              <th>Next run</th>
+              <th>Last run</th>
+              <th>Enabled</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- LOGS PANEL ------------------------------------------------>
+      <section class="panel" id="panel-logs">
+        <div class="panel-header">
+          <h2>Logs</h2>
+          <button id="logs-refresh">Refresh</button>
+        </div>
+        <pre class="logs-view" id="logs-view"></pre>
+      </section>
+
+      <!-- SETTINGS PANEL -------------------------------------------->
+      <section class="panel" id="panel-settings">
+        <div class="panel-header"><h2>Settings</h2></div>
+        <div class="settings-form">
+          <label>TTS rate (wpm)
+            <input type="number" id="cfg-rate" min="80" max="300" />
+          </label>
+          <label>TTS volume
+            <input type="range" id="cfg-volume" min="0" max="1" step="0.05" />
+            <span id="cfg-volume-val"></span>
+          </label>
+          <button id="cfg-save">Save</button>
+          <button id="cfg-test-speak">Test voice</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# =====================================================================
+# JARVIS — Python dependencies
+# Pinned for Windows + Python 3.10/3.11. Python 3.12+ may need patches.
+# =====================================================================
+
+# --- LLM brain (Ollama Python client) -------------------------------
+ollama==0.4.7
+
+# --- Persistent memory (Mem0 OSS local mode) ------------------------
+# Local mode uses SQLite + sentence-transformers (no cloud).
+mem0ai==0.1.114
+sentence-transformers==3.3.1
+chromadb==0.5.23
+
+# --- Speech-to-text (OpenAI Whisper, offline) -----------------------
+openai-whisper==20240930
+# Pinned torch CPU; user can swap for CUDA builds.
+torch==2.5.1
+torchaudio==2.5.1
+
+# --- Wake word (Picovoice Porcupine, free tier) ---------------------
+pvporcupine==3.0.5
+pvrecorder==1.2.7
+
+# --- Text-to-speech (offline, Windows SAPI via pyttsx3) -------------
+pyttsx3==2.98
+comtypes==1.4.8         # required by pyttsx3 on Windows
+
+# --- Browser automation (browser-use + Playwright) ------------------
+browser-use==0.1.40
+playwright==1.49.1
+langchain==0.3.13
+langchain-community==0.3.13
+langchain-ollama==0.2.2
+
+# --- System tasks (Open Interpreter) --------------------------------
+open-interpreter==0.4.3
+
+# --- Web dashboard --------------------------------------------------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+websockets==14.1
+jinja2==3.1.5
+python-multipart==0.0.20
+
+# --- Scheduler ------------------------------------------------------
+apscheduler==3.11.0
+tzdata==2024.2
+
+# --- Telegram alerts ------------------------------------------------
+python-telegram-bot>=20.0,<22.0
+
+# --- Google Gmail + Calendar (OAuth2) -------------------------------
+google-api-python-client==2.156.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+google-auth==2.37.0
+
+# --- Audio I/O (Windows mic input) ----------------------------------
+# PyAudio wheels for Windows are published on PyPI for 3.10/3.11.
+PyAudio==0.2.14
+sounddevice==0.5.1
+numpy==1.26.4
+scipy==1.14.1
+
+# --- Misc utilities -------------------------------------------------
+python-dotenv==1.0.1
+pyyaml==6.0.2
+httpx==0.28.1
+rich==13.9.4
+watchdog==6.0.0
+psutil==6.1.1
+pytz==2024.2

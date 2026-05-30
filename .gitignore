@@ -1,0 +1,42 @@
+# ===== Secrets & credentials (NEVER commit) =====
+.env
+.env.*
+!.env.example
+data/google_credentials.json
+data/google_token.json
+
+# ===== Runtime data & state =====
+data/memory.db
+data/chroma/
+data/logs/
+data/task_history.json
+data/task_config.json
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ===== Python virtual environment =====
+.venv/
+venv/
+env/
+
+# ===== Python caches / build artifacts =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Claude Code / editor / OS =====
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

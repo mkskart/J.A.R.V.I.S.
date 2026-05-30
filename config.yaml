@@ -1,0 +1,71 @@
+# =====================================================================
+# JARVIS — Master configuration.
+# Edit values here; never put secrets in this file — use .env instead.
+# =====================================================================
+
+jarvis:
+  name: "Jarvis"
+  user_name: "Sir"          # Jarvis will call you this until it learns your real name.
+  personality: "professional"
+  wake_word: "jarvis"       # Porcupine built-in keyword. Closest free option to "hey jarvis".
+  language: "en"
+
+ollama:
+  model: "deepseek-r1:8b"
+  base_url: "http://localhost:11434"
+  temperature: 0.7
+  context_window: 8192
+  request_timeout: 120      # seconds — generous for first-token latency.
+
+memory:
+  backend: "local"           # "local" = SQLite + sentence-transformers, no cloud.
+  db_path: "data/memory.db"
+  max_memories_per_context: 15
+  embedder_model: "all-MiniLM-L6-v2"
+  user_id: "jarvis_user"     # single-user assistant; Mem0 still needs a key.
+
+voice:
+  whisper_model: "base"      # tiny | base | small | medium (base = good balance)
+  tts_rate: 175              # words per minute
+  tts_volume: 0.9
+  microphone_index: null     # null = system default; set to int for specific mic
+  silence_threshold_ms: 800  # ms of silence before stopping recording
+  energy_threshold: 300      # PyAudio RMS energy level to detect speech
+  max_listen_seconds: 10     # hard cap on a single utterance
+
+scheduler:
+  daily_briefing:
+    enabled: true
+    time: "08:00"            # 8:00 AM local time
+    include_weather: false   # requires internet; set true if desired
+    include_emails: true
+    include_calendar: true
+    include_news: false
+  timezone: "America/Chicago"  # Austin TX timezone
+
+telegram:
+  enabled: true
+  # bot_token and chat_id are read from .env (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).
+  # On first run with a blank chat_id, Jarvis will listen for any inbound message
+  # and persist the chat_id to .env automatically.
+
+google:
+  credentials_path: "data/google_credentials.json"
+  token_path: "data/google_token.json"
+  scopes:
+    - "https://www.googleapis.com/auth/gmail.readonly"
+    - "https://www.googleapis.com/auth/gmail.send"
+    - "https://www.googleapis.com/auth/calendar.readonly"
+    - "https://www.googleapis.com/auth/calendar.events"
+
+dashboard:
+  host: "localhost"
+  port: 8080
+  auto_open_browser: true
+  theme: "dark"
+
+logging:
+  level: "INFO"
+  log_dir: "data/logs"
+  max_bytes: 5242880         # 5MB per log file
+  backup_count: 7            # keep 7 days of logs
