@@ -40,6 +40,12 @@ def create_app(context) -> FastAPI:
     app.include_router(tasks.router, prefix="/api")
     app.include_router(chat.router)  # /ws/chat lives at root, /api/speak is under /api
 
+    # Unified command endpoint — every device (phone, laptop CLI, ...) funnels
+    # through _handle_input via this single token-gated route.
+    from dashboard.routes.command import router as command_router
+
+    app.include_router(command_router)
+
     # Static dashboard (SPA-style: serve index.html for "/").
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")

@@ -167,8 +167,8 @@ async def _handle_input(context, text: str) -> str:
     try:
         if intent == "browser_task" and context.browser is not None:
             return await context.browser.run_browser_task(text)
-        if intent == "system_task" and context.interpreter is not None:
-            return await context.interpreter.run_system_task(text)
+        if intent == "system_task" and context.device is not None:
+            return await context.device.run_system_task(text)
         if intent == "email_task" and context.email is not None:
             unread = await context.email.get_unread_emails(max_results=5)
             if not unread:
@@ -205,6 +205,7 @@ async def _handle_input(context, text: str) -> str:
         async for delta in brain.chat_stream(
             messages=[{"role": "user", "content": text}],
             memory_context=memory_context,
+            intent=intent,
         ):
             full += delta
     except Exception as exc:
@@ -283,9 +284,12 @@ async def main_async() -> None:
         ollama_model=ollama_cfg.get("model"),
         ollama_base_url=ollama_cfg.get("base_url"),
     )
-    context.interpreter = InterpreterTool(
-        ollama_model=ollama_cfg.get("model"),
-        ollama_base_url=ollama_cfg.get("base_url"),
+    from tools.device_tool import DeviceTool
+
+    context.device = DeviceTool(
+        laptop_base_url=context.config.get("devices", {})
+        .get("laptop", {})
+        .get("base_url", "http://localhost:8765")
     )
 
     # --- Scheduler + tasks -------------------------------------------

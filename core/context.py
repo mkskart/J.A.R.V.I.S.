@@ -88,6 +88,7 @@ class JarvisContext:
     voice_out: Any = None
     browser: Any = None
     interpreter: Any = None
+    device: Any = None
     email: Any = None
     calendar: Any = None
     telegram: Any = None
@@ -155,12 +156,9 @@ def bootstrap_context() -> JarvisContext:
     try:
         from core.brain import Brain  # local import to avoid import cycles
 
-        context.brain = Brain(
-            model=ollama_cfg.get("model", "deepseek-r1:8b"),
-            base_url=ollama_cfg.get("base_url", "http://localhost:11434"),
-            temperature=ollama_cfg.get("temperature", 0.7),
-            request_timeout=ollama_cfg.get("request_timeout", 120),
-            user_name=user_name,
+        context.brain = Brain.from_config(
+            context.config,
+            user_name=context.config.get("jarvis", {}).get("user_name", "Sir"),
         )
     except Exception:
         logger.exception("bootstrap: Brain init failed")
