@@ -64,9 +64,11 @@ scheduler:
 
 telegram:
   enabled: true
+  poll_enabled: true        # inbound long-poll loop (two-way control from your phone)
   # bot_token and chat_id are read from .env (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).
   # On first run with a blank chat_id, Jarvis will listen for any inbound message
   # and persist the chat_id to .env automatically.
+  # SECURITY: inbound messages are accepted ONLY from the authorized TELEGRAM_CHAT_ID.
 
 google:
   credentials_path: "data/google_credentials.json"
