@@ -17,6 +17,25 @@ ollama:
   context_window: 8192
   request_timeout: 120      # seconds — generous for first-token latency.
 
+# Tiered brain: a FAST local Ollama model for chit-chat/routing and a SMART
+# Claude model for planning, reasoning, and coding. core/brain.py routes per
+# request (see default_tier / route()).
+brain:
+  default_tier: auto
+  fast:
+    model: "llama3.2:3b"
+    base_url: "http://localhost:11434"
+    temperature: 0.7
+  smart:
+    model: "claude-sonnet-4-6"
+    temperature: 0.7
+    max_tokens: 2048
+
+# Remote device agents the hub dispatches coding/shell/file work to.
+devices:
+  laptop:
+    base_url: "http://localhost:8765"   # change to the laptop's Tailscale IP later
+
 memory:
   backend: "local"           # "local" = SQLite + sentence-transformers, no cloud.
   db_path: "data/memory.db"
@@ -59,7 +78,7 @@ google:
     - "https://www.googleapis.com/auth/calendar.events"
 
 dashboard:
-  host: "localhost"
+  host: "0.0.0.0"
   port: 8080
   auto_open_browser: true
   theme: "dark"

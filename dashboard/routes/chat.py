@@ -111,8 +111,8 @@ async def _handle_user_text(ctx, text: str, send) -> None:
     if intent == "browser_task" and ctx.browser is not None:
         reply = await ctx.browser.run_browser_task(text)
         handled = True
-    elif intent == "system_task" and ctx.interpreter is not None:
-        reply = await ctx.interpreter.run_system_task(text)
+    elif intent == "system_task" and ctx.device is not None:
+        reply = await ctx.device.run_system_task(text)
         handled = True
     elif intent == "email_task" and ctx.email is not None:
         reply = await _handle_email_intent(ctx, text)
