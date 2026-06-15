@@ -339,6 +339,15 @@ async def main_async() -> None:
     voice_task = asyncio.create_task(voice_loop(context), name="voice_loop")
     stop_event = asyncio.Event()
 
+    # --- Inbound Telegram (long-poll) — same brain path as voice/dashboard ---
+    tg_task = None
+    if context.config.get("telegram", {}).get("poll_enabled", True):
+        from tools.telegram_listener import telegram_receive_loop
+
+        tg_task = asyncio.create_task(
+            telegram_receive_loop(context, stop_event), name="telegram_loop"
+        )
+
     def _on_signal(*_):
         log.info("Shutdown requested.")
         stop_event.set()
@@ -357,11 +366,16 @@ async def main_async() -> None:
         pass
 
     log.info("Shutting down...")
+    stop_event.set()
     voice_task.cancel()
     try:
         await voice_task
     except (asyncio.CancelledError, Exception):
         pass
+
+    if tg_task is not None:
+        tg_task.cancel()
+        await asyncio.gather(tg_task, return_exceptions=True)
 
     try:
         context.task_loader.stop_hot_reload()
